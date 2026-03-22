@@ -18,158 +18,6 @@
     },
     "lastUpdated": "2026-03-22T07:35:14.793Z"
   },
-  "9876543210": {
-    "user": {
-      "id": "1",
-      "name": "User",
-      "phone": "9876543210",
-      "discom": "BSES Yamuna",
-      "accountType": "postpaid",
-      "customerId": "301234567890",
-      "address": "Flat A-301, Green Valley Apartments, Sec-12, Dwarka, New Delhi - 110078",
-      "location": "Dwarka, Delhi"
-    },
-    "appliances": [
-      {
-        "id": "custom-1774162160271",
-        "name": "Living Room",
-        "iconName": "Plug",
-        "kw": 1.85,
-        "isOn": false,
-        "dailyHours": 4,
-        "monthlyCost": 1554,
-        "category": "Smart Home",
-        "smartEnabled": true,
-        "schedule": "19:00 – 14:30"
-      }
-    ],
-    "scheduleChoices": {},
-    "dailySchedule": {
-      "2026-03-22": {
-        "custom-1774162160271": {
-          "applianceName": "Living Room",
-          "choice": "manual",
-          "schedule": "19:00 – 14:30",
-          "date": "2026-03-22"
-        }
-      }
-    },
-    "lastUpdated": "2026-03-22T06:50:01.971Z"
-  },
-  "8888888888": {
-    "user": {
-      "id": "q8259q11q",
-      "name": "User",
-      "phone": "8888888888",
-      "password": "my_secret_pass",
-      "discom": "BSES Yamuna",
-      "accountType": "postpaid",
-      "customerId": "12345678",
-      "address": "Flat A-301, Green Valley Apartments, Sec-12, Dwarka, New Delhi - 110078",
-      "location": "Dwarka, Delhi"
-    },
-    "appliances": [],
-    "scheduleChoices": {},
-    "dailySchedule": {
-      "2026-03-22": {}
-    },
-    "lastUpdated": "2026-03-22T07:38:56.941Z"
-  },
-  "9999867845": {
-    "user": {
-      "id": "8ebyygftf",
-      "name": "User",
-      "phone": "9999867845",
-      "password": "hiiiiuii",
-      "discom": "BSES Rajdhani",
-      "accountType": "postpaid",
-      "customerId": "321654654",
-      "address": "Flat A-301, Green Valley Apartments, Sec-12, Dwarka, New Delhi - 110078",
-      "location": "Dwarka, Delhi"
-    },
-    "appliances": [],
-    "scheduleChoices": {},
-    "dailySchedule": {
-      "2026-03-22": {}
-    },
-    "lastUpdated": "2026-03-22T07:39:52.578Z"
-  },
-  "9873468790": {
-    "user": {
-      "id": "s85ag62ji",
-      "name": "User",
-      "phone": "9873468790",
-      "password": "Richicuty143.",
-      "discom": "BSES Yamuna",
-      "accountType": "postpaid",
-      "customerId": "40110875",
-      "address": "Flat A-301, Green Valley Apartments, Sec-12, Dwarka, New Delhi - 110078",
-      "location": "Dwarka, Delhi"
-    },
-    "appliances": [],
-    "scheduleChoices": {},
-    "dailySchedule": {
-      "2026-03-22": {}
-    },
-    "lastUpdated": "2026-03-22T07:43:53.716Z"
-  },
-  "9999999999": {
-    "user": {
-      "id": "hr8ttx8jz",
-      "name": "Neha Kumar",
-      "phone": "9999999999",
-      "password": "my_password",
-      "discom": "BSES Yamuna",
-      "accountType": "postpaid",
-      "customerId": "77777777",
-      "address": "Flat 901, Silver Oaks Apartments, Salt Lake, Chennai - 530962",
-      "location": "Salt Lake, Chennai"
-    },
-    "appliances": [],
-    "scheduleChoices": {},
-    "dailySchedule": {
-      "2026-03-22": {}
-    },
-    "lastUpdated": "2026-03-22T07:49:48.620Z"
-  },
-  "9953050320": {
-    "user": {
-      "id": "ncc2bzrs4",
-      "name": "Amit Kumar",
-      "phone": "9953050320",
-      "password": "123456",
-      "discom": "PSPCL",
-      "accountType": "postpaid",
-      "customerId": "30189054",
-      "address": "Flat 914, Silver Oaks Apartments, Andheri, Mumbai - 511893",
-      "location": "Andheri, Mumbai"
-    },
-    "appliances": [],
-    "scheduleChoices": {},
-    "dailySchedule": {
-      "2026-03-22": {}
-    },
-    "lastUpdated": "2026-03-22T07:59:36.421Z"
-  },
-  "7896541632": {
-    "user": {
-      "id": "fn63uo1oz",
-      "name": "Priya Mehta",
-      "phone": "7896541632",
-      "password": "1233456",
-      "discom": "BSES Yamuna",
-      "accountType": "postpaid",
-      "customerId": "52542452",
-      "address": "Flat 861, Sunshine Apartments, Koramangala, Mumbai - 118785",
-      "location": "Koramangala, Mumbai"
-    },
-    "appliances": [],
-    "scheduleChoices": {},
-    "dailySchedule": {
-      "2026-03-22": {}
-    },
-    "lastUpdated": "2026-03-22T08:06:11.689Z"
-  },
   "7982939845": {
     "user": {
       "id": "go80h6ahl",
@@ -188,7 +36,7 @@
         "name": "Living Room",
         "iconName": "Plug",
         "kw": 0.85,
-        "isOn": true,
+        "isOn": false,
         "dailyHours": 4,
         "monthlyCost": 714,
         "category": "Smart Home",
@@ -206,6 +54,18 @@
         "category": "Kitchen",
         "smartEnabled": false,
         "schedule": "15:54 – 15:55"
+      },
+      {
+        "id": "custom-1774178278752",
+        "name": "bedroom AC",
+        "iconName": "Plug",
+        "kw": 1.4,
+        "isOn": false,
+        "dailyHours": 4,
+        "monthlyCost": 1176,
+        "category": "Cooling",
+        "smartEnabled": false,
+        "schedule": "16:49 – 17:00"
       }
     ],
     "scheduleChoices": {
@@ -225,9 +85,15 @@
           "choice": "manual",
           "schedule": "15:54 – 15:55",
           "date": "2026-03-22"
+        },
+        "custom-1774178278752": {
+          "applianceName": "bedroom AC",
+          "choice": "manual",
+          "schedule": "16:49 – 17:00",
+          "date": "2026-03-22"
         }
       }
     },
-    "lastUpdated": "2026-03-22T11:00:08.347Z"
+    "lastUpdated": "2026-03-22T11:30:14.599Z"
   }
 }

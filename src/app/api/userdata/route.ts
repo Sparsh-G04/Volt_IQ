@@ -14,7 +14,7 @@ function ensureDataDir() {
   }
 }
 
-function readUsers(): Record<string, any> {
+function readUsers(): Record<string, unknown> {
   ensureDataDir();
   try {
     return JSON.parse(fs.readFileSync(USERS_FILE, 'utf-8'));
@@ -23,7 +23,7 @@ function readUsers(): Record<string, any> {
   }
 }
 
-function writeUsers(data: Record<string, any>) {
+function writeUsers(data: Record<string, unknown>) {
   ensureDataDir();
   fs.writeFileSync(USERS_FILE, JSON.stringify(data, null, 2));
 }
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
     }
 
     const users = readUsers();
-    const existing = users[phone] || {};
+    const existing = (users[phone] || {}) as Record<string, unknown>;
 
     // Merge data
     users[phone] = {
@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
 
     writeUsers(users);
     return NextResponse.json({ success: true, data: users[phone] });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: 'Failed to save data' }, { status: 500 });
   }
 }

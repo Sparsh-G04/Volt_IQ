@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Zap, BarChart3, Cpu, Receipt, Leaf,
   ChevronLeft, ChevronRight, LayoutDashboard,
-  Sparkles, Bell, TrendingUp, MessageSquare, Headset
+  Bell, TrendingUp, MessageSquare, Headset
 } from 'lucide-react';
 
 const navLinks = [

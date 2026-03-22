@@ -30,11 +30,13 @@ export default function ChatPage() {
   // Voice state
   const [isListening, setIsListening] = useState(false);
   const [voiceSupported, setVoiceSupported] = useState(false);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const recognitionRef = useRef<any>(null);
   const voiceTranscriptRef = useRef('');
 
   // Check for Speech Recognition support
   useEffect(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (SpeechRecognition) {
       setVoiceSupported(true);
@@ -64,6 +66,7 @@ export default function ChatPage() {
         }
       };
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       recognition.onerror = (event: any) => {
         console.error('[Voice] Recognition error:', event.error);
         setIsListening(false);

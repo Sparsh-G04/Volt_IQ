@@ -25,6 +25,11 @@ const DISCOM_LIST = [
   'CESC Kolkata',
   'BESCOM Bangalore',
   'TNEB Chennai',
+  'DHBVN',
+  'UHBVN',
+  'KSEB',
+  'Adani Electricity Mumbai',
+  'Torrent Power',
 ];
 
 export default function DiscomInput({
@@ -39,6 +44,11 @@ export default function DiscomInput({
   const [extracting, setExtracting] = useState(false);
   const [uploadSuccess, setUploadSuccess] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Dynamic list: include extracted discom if it's not in the default list
+  const displayList = discom && !DISCOM_LIST.includes(discom)
+    ? [...DISCOM_LIST, discom]
+    : DISCOM_LIST;
 
   const canSubmit = discom.length > 0 && customerId.length >= 6 && !loading && !extracting;
 
@@ -62,13 +72,13 @@ export default function DiscomInput({
       
       if (data.discom || data.customerId) {
         setUploadSuccess(true);
-        setTimeout(() => setUploadSuccess(false), 3000);
+        setTimeout(() => setUploadSuccess(false), 5000);
       } else {
         alert('Could not auto-detect details. Please enter manually.');
       }
     } catch (err) {
       console.error(err);
-      alert('Failed to extract data from bill. Please enter manually.');
+      alert('Failed to extract data from bill. Please try again or enter manually.');
     } finally {
       setExtracting(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -110,18 +120,20 @@ export default function DiscomInput({
               type="file" 
               ref={fileInputRef} 
               onChange={handleFileUpload} 
-              accept=".pdf,image/png,image/jpeg,image/jpg" 
+              accept=".pdf,image/png,image/jpeg,image/jpg,image/webp" 
               className="hidden" 
             />
             {extracting ? (
               <div className="flex flex-col items-center gap-3">
                 <div className="w-8 h-8 border-2 border-volt-cyan border-t-transparent rounded-full animate-spin" />
-                <p className="text-sm text-volt-cyan font-medium">Extracting details from bill...</p>
+                <p className="text-sm text-volt-cyan font-medium">Analyzing bill with AI...</p>
+                <p className="text-xs text-gray-500">This may take a few seconds</p>
               </div>
             ) : uploadSuccess ? (
               <div className="flex flex-col items-center gap-2">
                 <CheckCircle2 className="w-8 h-8 text-volt-green" />
                 <p className="text-sm text-volt-green font-medium">Successfully extracted details!</p>
+                <p className="text-xs text-gray-400">Check the fields below</p>
               </div>
             ) : (
               <div className="flex flex-col items-center gap-2">
@@ -129,7 +141,7 @@ export default function DiscomInput({
                   <UploadCloud className="w-5 h-5 text-volt-cyan" />
                 </div>
                 <p className="text-sm font-medium text-white">Upload Electricity Bill to Auto-fill</p>
-                <p className="text-xs text-gray-500">Supports PDF, PNG, JPG</p>
+                <p className="text-xs text-gray-500">Supports PDF, PNG, JPG, WEBP · Powered by AI</p>
               </div>
             )}
           </div>
@@ -157,7 +169,7 @@ export default function DiscomInput({
               <option value="" className="bg-gray-900 text-gray-400">
                 -- Select DISCOM --
               </option>
-              {DISCOM_LIST.map((d) => (
+              {displayList.map((d) => (
                 <option key={d} value={d} className="bg-gray-900 text-white">
                   {d}
                 </option>

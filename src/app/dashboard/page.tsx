@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { BarChart3, Cpu, Receipt, Leaf, ArrowRight, Zap, Sparkles, Trophy, ChevronRight, Gauge, Activity, Clock } from 'lucide-react';
+import { BarChart3, Cpu, Receipt, Leaf, ArrowRight, Zap, Sparkles, Trophy, Gauge, Clock } from 'lucide-react';
 import { EnergyFlowScene } from '@/components/three/EnergyFlowScene';
 import { useVoltStore } from '@/lib/store';
 import { useState, useEffect } from 'react';

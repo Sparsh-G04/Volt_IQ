@@ -6,11 +6,11 @@ import Link from 'next/link';
 import {
   AirVent, Droplets, WashingMachine, Tv, Lightbulb, Plug, Refrigerator,
   Fan, Smartphone, Power, Clock, Zap, TrendingDown, AlertTriangle, Plus, X, Trash2,
-  Wifi, Search, CheckCircle2, Signal, Router, Gauge, ChevronRight, ShieldCheck, CalendarClock,
+  Wifi, Search, CheckCircle2, Signal, Router, ChevronRight, ShieldCheck, CalendarClock,
   Pencil, Check,
 } from 'lucide-react';
 
-import { useVoltStore, defaultAppliances } from '@/lib/store';
+import { useVoltStore } from '@/lib/store';
 import type { Appliance } from '@/lib/store';
 
 const iconMap: Record<string, React.ElementType> = {
@@ -225,12 +225,12 @@ export default function AppliancesPage() {
   const getProgress = (): { current: number; total: number } => {
     if (step === 'method-select') return { current: 1, total: 4 };
     if (step.startsWith('sm-')) {
-      const map = { 'sm-provider': 2, 'sm-scanning': 2, 'sm-plugs': 3, 'sm-wifi': 3 };
-      return { current: (map as any)[step] || 2, total: 4 };
+      const map: Record<string, number> = { 'sm-provider': 2, 'sm-scanning': 2, 'sm-plugs': 3, 'sm-wifi': 3 };
+      return { current: map[step] || 2, total: 4 };
     }
     if (step.startsWith('oem-')) {
-      const map = { 'oem-company': 2, 'oem-model': 2, 'oem-otp': 3 };
-      return { current: (map as any)[step] || 2, total: 4 };
+      const map: Record<string, number> = { 'oem-company': 2, 'oem-model': 2, 'oem-otp': 3 };
+      return { current: map[step] || 2, total: 4 };
     }
     return { current: 4, total: 4 };
   };
@@ -246,7 +246,7 @@ export default function AppliancesPage() {
       case 'method-select':
         return (
           <div className="p-5 space-y-3">
-            <p className="text-sm text-gray-400 mb-4">Choose how you'd like to add your appliance</p>
+            <p className="text-sm text-gray-400 mb-4">Choose how you&apos;d like to add your appliance</p>
             
             <button
               onClick={() => setStep('sm-provider')}

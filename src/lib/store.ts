@@ -293,7 +293,9 @@ export const useVoltStore = create<VoltStore>((set, get) => ({
     const currentKey = `${currentHour}:${currentMinute}`;
 
     // Skip if we already processed this exact minute
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     if ((globalThis as any).__lastCheckedMinute === currentKey) return;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (globalThis as any).__lastCheckedMinute = currentKey;
 
     // Helper to convert time string like "14:30", "2:00 PM", "2PM" to { h, m }
@@ -400,6 +402,7 @@ export const useVoltStore = create<VoltStore>((set, get) => ({
 
     // Build daily schedule from real choices
     const today = new Date().toISOString().split('T')[0];
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const dailySchedule: Record<string, any> = {};
     appliances.forEach(app => {
       const choice = scheduleChoices[app.id] || 'manual';
@@ -696,7 +699,8 @@ function parseChatTime(str: string): string | null {
 }
 
 // Main command processor for the chatbot
-function processChatCommand(userMessage: string, get: () => VoltStore, set: (partial: Partial<VoltStore> | ((state: VoltStore) => Partial<VoltStore>)) => void): string {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function processChatCommand(userMessage: string, get: () => VoltStore, _set: (partial: Partial<VoltStore> | ((state: VoltStore) => Partial<VoltStore>)) => void): string {
   const msg = userMessage.toLowerCase().trim();
   const { appliances, toggleAppliance, updateApplianceSchedule, renameAppliance } = get();
 

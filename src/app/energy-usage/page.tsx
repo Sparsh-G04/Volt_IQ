@@ -6,7 +6,7 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   AreaChart, Area, Legend,
 } from 'recharts';
-import { Zap, Clock, Sun, Moon, TrendingDown, ChevronLeft, ChevronRight, Check, ArrowRight, Sparkles, CalendarClock } from 'lucide-react';
+import { Zap, Sun, Moon, TrendingDown, Check, ArrowRight, Sparkles, CalendarClock } from 'lucide-react';
 import { useVoltStore } from '@/lib/store';
 
 // Hourly usage data for today
@@ -43,7 +43,8 @@ const tariffSlots = [
 ];
 
 // Tariff rates per slot (₹/kWh)
-const tariffRates: { start: number; end: number; rate: number; label: string }[] = [
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const _tariffRates: { start: number; end: number; rate: number; label: string }[] = [
   { start: 5, end: 11, rate: 7, label: 'Morning' },
   { start: 11, end: 17, rate: 6, label: 'Afternoon' },
   { start: 17, end: 23, rate: 9, label: 'Evening Peak' },
